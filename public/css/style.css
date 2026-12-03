@@ -1,0 +1,291 @@
+@import url("https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap");
+
+:root {
+  --ink: #1b2a28;
+  --muted: #5d6d6a;
+  --paper: #eef2f1;
+  --panel: #ffffff;
+  --line: #d3dcda;
+  --brand: #1f5e55;
+  --brand-dark: #164841;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  font-family: "Manrope", "Segoe UI", Arial, sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+  margin: 0;
+  line-height: 1.5;
+}
+
+/* Navigasi */
+nav {
+  background: var(--brand);
+  padding: 0 max(20px, calc((100% - 860px) / 2));
+  display: flex;
+  gap: 4px;
+}
+
+nav a {
+  color: #cfe3df;
+  text-decoration: none;
+  font-weight: 500;
+  padding: 16px 16px 13px;
+  border-bottom: 3px solid transparent;
+}
+
+nav a:hover { color: #fff; }
+
+nav a.aktif {
+  color: #fff;
+  font-weight: 700;
+  border-bottom-color: #fff;
+}
+
+/* Konten */
+main {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 32px 20px 8px;
+}
+
+h1 {
+  font-size: 1.9rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin: 0 0 20px;
+  color: var(--ink);
+}
+
+/* Tabel */
+.tabel-wrap {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th, td {
+  padding: 14px 18px;
+  text-align: left;
+}
+
+th {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--muted);
+  background: #f6f8f7;
+  border-bottom: 1px solid var(--line);
+}
+
+td { border-bottom: 1px solid #e8eeec; }
+tbody tr:last-child td { border-bottom: none; }
+tbody tr:hover { background: #f8fbfa; }
+
+td.kosong {
+  text-align: center;
+  color: var(--muted);
+  padding: 32px 18px;
+}
+
+/* Badge status */
+.badge {
+  display: inline-block;
+  padding: 3px 12px;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.badge.tersedia  { background: #dcf0e4; color: #17603a; }
+.badge.terisi    { background: #f7dcd8; color: #8c2a22; }
+.badge.reservasi { background: #fbebc6; color: #7a5200; }
+
+/* Pesan */
+.pesan {
+  padding: 12px 16px;
+  border-radius: 8px;
+  margin: 0 0 20px;
+  font-weight: 500;
+}
+
+.pesan.sukses { background: #dcf0e4; color: #17603a; }
+.pesan.galat  { background: #f7dcd8; color: #8c2a22; }
+
+/* Form */
+form {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 24px;
+  max-width: 460px;
+}
+
+.field { margin-bottom: 18px; }
+
+label {
+  display: block;
+  font-weight: 700;
+  font-size: 0.9rem;
+  margin-bottom: 6px;
+}
+
+input[type="text"],
+select {
+  width: 100%;
+  font: inherit;
+  padding: 10px 12px;
+  border: 1px solid #b9c6c3;
+  border-radius: 8px;
+  background: #fff;
+  color: var(--ink);
+}
+
+input:focus,
+select:focus,
+button:focus-visible,
+nav a:focus-visible {
+  outline: 3px solid #8fc7bd;
+  outline-offset: 1px;
+}
+
+.aksi {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-top: 8px;
+}
+
+button {
+  font: inherit;
+  font-weight: 700;
+  background: var(--brand);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 22px;
+  cursor: pointer;
+}
+
+button:hover { background: var(--brand-dark); }
+
+.aksi a {
+  color: var(--brand);
+  font-weight: 500;
+}
+
+/* Footer identitas mahasiswa */
+footer {
+  max-width: 860px;
+  margin: 40px auto 0;
+  padding: 16px 20px 32px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+@media (max-width: 480px) {
+  h1 { font-size: 1.5rem; }
+  th, td { padding: 12px; }
+}
+/* ===== Fitur hapus ===== */
+th.aksi-col, td.aksi-col { text-align: right; width: 1%; white-space: nowrap; }
+
+.btn-hapus {
+  background: #fff;
+  color: #8c2a22;
+  border: 1px solid #e3b9b4;
+  padding: 6px 14px;
+  font-size: 0.85rem;
+}
+.btn-hapus:hover { background: #f7dcd8; }
+
+/* Dialog konfirmasi */
+dialog {
+  border: none;
+  border-radius: 12px;
+  padding: 24px;
+  max-width: 400px;
+  width: calc(100% - 40px);
+  color: var(--ink);
+  font-family: inherit;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.25);
+}
+dialog::backdrop { background: rgba(27, 42, 40, 0.55); }
+dialog h2 { margin: 0 0 8px; font-size: 1.2rem; font-weight: 800; }
+dialog p { margin: 0 0 20px; color: var(--muted); }
+dialog form {
+  background: none; border: none; padding: 0; max-width: none;
+  display: flex; justify-content: flex-end; gap: 10px;
+}
+.btn-batal { background: #fff; color: var(--ink); border: 1px solid #b9c6c3; }
+.btn-batal:hover { background: #f6f8f7; }
+.btn-danger { background: #b3362c; }
+.btn-danger:hover { background: #8c2a22; }
+
+/* Tombol edit */
+.btn-edit {
+  display: inline-block;
+  text-decoration: none;
+  background: #fff;
+  color: var(--brand);
+  border: 1px solid #b9c6c3;
+  border-radius: 8px;
+  padding: 6px 14px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  margin-right: 6px;
+}
+.btn-edit:hover { background: #f6f8f7; }
+
+
+/* Input email & password */
+input[type="email"],
+input[type="password"] {
+  width: 100%;
+  font: inherit;
+  padding: 10px 12px;
+  border: 1px solid #b9c6c3;
+  border-radius: 8px;
+  background: #fff;
+  color: var(--ink);
+}
+input[type="email"]:focus,
+input[type="password"]:focus {
+  outline: 3px solid #8fc7bd;
+  outline-offset: 1px;
+}
+
+/* Info user & logout di navigasi */
+.nav-judul { color: #fff; font-weight: 800; padding: 16px 0; }
+
+.nav-user {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #cfe3df;
+  font-size: 0.9rem;
+}
+nav form {
+  background: none;
+  border: none;
+  padding: 0;
+  max-width: none;
+  margin: 0;
+}
+.btn-logout {
+  background: transparent;
+  color: #fff;
+  border: 1px solid #cfe3df;
+  padding: 6px 14px;
+  font-size: 0.85rem;
+}
+.btn-logout:hover { background: rgba(255, 255, 255, 0.15); }
