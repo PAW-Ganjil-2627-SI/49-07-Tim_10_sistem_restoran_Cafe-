@@ -4,6 +4,7 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\BerandaController;
 use App\Http\Controllers\MejaController;
 use App\Http\Controllers\MenuController;
+use App\Http\Controllers\SupplierController;
 use App\Http\Middleware\RoleMiddleware;
 use Illuminate\Support\Facades\Route;
 
@@ -32,4 +33,7 @@ Route::middleware('auth')->group(function () {
     Route::delete('/meja/{meja}', [MejaController::class, 'destroy'])
         ->name('meja.destroy')
         ->middleware(RoleMiddleware::class . ':admin');
+
+    // ===== Modul Supplier (Azis) =====
+    Route::resource('suppliers', SupplierController::class);
 });
